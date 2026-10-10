@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, GithubLogo } from "@phosphor-icons/react";
+import { ArrowUpRight } from "@phosphor-icons/react";
 import { motion } from "motion/react";
 import { Project } from "@/data/projects";
 
@@ -71,7 +71,6 @@ export function ProjectCard({ project, size = "small" }: ProjectCardProps) {
             <a href={href} target={hasLink ? "_blank" : undefined} rel={hasLink ? "noopener noreferrer" : undefined} className="project-card-action inline-flex min-h-10 items-center gap-2 rounded-full border border-white/15 bg-white/[.06] px-4 py-2 text-white transition duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/[.12]">
               {actionLabel} {hasLink && <ArrowUpRight size={15} weight="bold" />}
             </a>
-            {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white/55 transition hover:text-white"><GithubLogo size={16} /> GitHub</a>}
           </div>
         </div>
       </div>

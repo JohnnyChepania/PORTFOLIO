@@ -63,7 +63,6 @@ export const projects: Project[] = [
     description: "SaaS-платформа для задач, командной работы, AI и автоматизации.",
     stack: ["Next.js", "TypeScript", "Tailwind", "Motion"],
     url: "https://nexora-lilac-iota.vercel.app/",
-    github: "https://github.com/JohnnyChepania/NEXORA",
     image: "/media/nexora-preview.png?v=61f8ea1",
     alt: "Превью SaaS-интерфейса NEXORA",
     status: "live",
