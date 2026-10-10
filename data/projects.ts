@@ -23,7 +23,7 @@ export const projects: Project[] = [
     subcategory: "Landing",
     description: "Премиальный сайт фитнес-клуба, разработанный на Next.js.",
     stack: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
-    url: "https://vanta-athletics-johnny-chepania.vercel.app/",
+    url: "https://vanta-athletics-six.vercel.app",
     image: "/media/vanta-preview.png?v=61f8ea1",
     alt: "Превью сайта VANTA ATHLETICS",
     status: "live",
