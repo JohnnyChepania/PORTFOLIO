@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowDown, ArrowUpRight, Code, Cursor, Sparkle } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "motion/react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -19,7 +20,7 @@ export function Hero() {
           <div className="mt-16 flex flex-wrap gap-x-8 gap-y-3 text-xs text-[var(--muted)]"><span className="flex items-center gap-2"><Code size={15} className="text-[var(--accent)]" />Web Development</span><span>UI / UX</span><span>AI</span><span>Automation</span></div>
         </div>
         <motion.div initial={reduce ? false : { opacity: 0, scale: .96, x: 20 }} animate={{ opacity: 1, scale: 1, x: 0 }} transition={{ duration: 1.1, delay: .18, ease: [0.16, 1, 0.3, 1] }} className="hero-visual relative min-h-[420px] overflow-hidden rounded-[2rem] border border-white/10 bg-[#151715] shadow-[0_30px_120px_rgba(0,0,0,.35)] lg:min-h-[600px]">
-          <img src={heroImage} alt="Абстрактная металлическая композиция с lime-панелью" className="absolute inset-0 size-full object-cover opacity-90" />
+          <Image src={heroImage} alt="Абстрактная металлическая композиция с lime-панелью" fill priority sizes="(max-width: 1023px) 100vw, 45vw" className="object-cover opacity-90" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0b0c0b]/70 via-transparent to-transparent" />
           <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/15 bg-black/20 px-3 py-2 text-[10px] text-white/70 backdrop-blur-md"><Sparkle size={13} className="text-[var(--accent)]" /> portfolio / 2026</div>
           <motion.div animate={reduce ? undefined : { x: [0, 18, 0], y: [0, -10, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-7 right-7 rounded-2xl border border-white/15 bg-black/35 px-4 py-3 backdrop-blur-md"><div className="flex items-center gap-2 text-xs text-white/80"><Cursor size={14} className="text-[var(--accent)]" /> открыт к новым задачам</div></motion.div>

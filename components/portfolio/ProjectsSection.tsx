@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Funnel } from "@phosphor-icons/react";
 import { projects, ProjectCategory } from "@/data/projects";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
-import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
 
 const filters: Array<{ value: "Все" | ProjectCategory; label: string }> = [
   { value: "Все", label: "ВСЕ" },
@@ -44,13 +44,13 @@ export function ProjectsSection() {
         </div>
 
         <h2 className="sr-only">Сайты</h2>
-        <Stagger key={filter} aria-live="polite" className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
+        <div key={filter} aria-live="polite" className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
           {visibleProjects.length > 0 ? visibleProjects.map((project, index) => (
-            <StaggerItem key={project.id} className={cardLayouts[index % cardLayouts.length]}>
+            <div key={project.id} className={cardLayouts[index % cardLayouts.length]}>
               <ProjectCard project={project} size={cardSizes[index % cardSizes.length]} />
-            </StaggerItem>
+            </div>
           )) : <p role="status" className="col-span-full border border-dashed border-white/15 p-6 text-sm text-[var(--muted)]">В этой категории пока нет опубликованных проектов.</p>}
-        </Stagger>
+        </div>
       </div>
     </section>
   );
