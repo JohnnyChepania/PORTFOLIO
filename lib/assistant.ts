@@ -1,46 +1,27 @@
-import { allProjects, Project, ProjectCategory } from "@/data/projects";
+import { projects, Project, ProjectCategory } from "@/data/projects";
 
-export type AssistantReply = {
-  text: string;
-  projects: Project[];
-};
+export type AssistantReply = { text: string; projects: Project[] };
 
-const categoryKeywords: Record<ProjectCategory, string[]> = {
-  Web: ["сайт", "сайты", "лендинг", "web", "веб"],
-  SaaS: ["saas", "сервис", "dashboard", "дашборд", "продукт"],
-  AI: ["ai", "ии", "нейросет", "искусственный интеллект"],
-  "UI/UX": ["ui", "ux", "интерфейс", "дизайн"],
-  Bots: ["бот", "боты", "telegram", "телеграм"],
-  Automation: ["автоматиза", "интеграци", "workflow", "процесс"],
-};
+// Порядок важен: «сайт для SaaS» должен находить SaaS, а не просто сайты.
+const categoryKeywords: [ProjectCategory, RegExp][] = [
+  ["Bots", /бот|telegram|телеграм|автоматиз|парсер|интеграц/],
+  ["SaaS", /saas|саас|сервис|дашборд|dashboard|платформ/],
+  ["AI", /(^|[^a-z])ai([^a-z]|$)|(^|[^а-яё])ии([^а-яё]|$)|нейросет|искусственн/],
+  ["Web", /сайт|лендинг|веб|web|магазин|страниц|приглашен/],
+];
 
 export function getAssistantReply(query: string): AssistantReply {
   const normalized = query.toLowerCase();
-  const matchedCategory = (Object.entries(categoryKeywords) as [ProjectCategory, string[]][]).find(([, keywords]) =>
-    keywords.some((keyword) => normalized.includes(keyword)),
-  )?.[0];
+  const category = categoryKeywords.find(([, pattern]) => pattern.test(normalized))?.[0];
 
-  if (normalized.includes("умеешь") || normalized.includes("можешь")) {
+  if (category) {
     return {
-      text: "Покажу релевантные кейсы и помогу сориентироваться: сайты, SaaS, AI-инструменты, Telegram-боты и автоматизация процессов.",
-      projects: allProjects.filter((project) => project.featured).slice(0, 3),
+      text: "Вот похожие работы. Их можно открыть и посмотреть вживую.",
+      projects: projects.filter((project) => project.categories.includes(category)).slice(0, 4),
     };
   }
-
-  if (matchedCategory) {
-    const result = allProjects.filter((project) => project.category === matchedCategory).filter((project) => project.status !== "concept").slice(0, 3);
-    const fallback = allProjects.filter((project) => project.category === matchedCategory).slice(0, 3);
-    const projects = result.length > 0 ? result : fallback;
-    return {
-      text: projects.length
-        ? `Для запроса «${query}» подходят ${projects.map((project) => project.title).join(", ")}. Откройте кейс, чтобы посмотреть детали.`
-        : "Пока в этой категории нет опубликованных кейсов, но я добавлю их сюда позже.",
-      projects,
-    };
-  }
-
   return {
-    text: "Попробуйте спросить про лендинг, SaaS, AI-проект, Telegram-бота или автоматизацию.",
-    projects: allProjects.filter((project) => project.featured).slice(0, 2),
+    text: "Не нашёл точного совпадения. Напишите, что нужно: лендинг, магазин, сервис, бот. Или посмотрите эти работы.",
+    projects: projects.slice(0, 3),
   };
 }

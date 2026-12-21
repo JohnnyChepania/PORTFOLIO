@@ -1,33 +1,109 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, Code, Cursor, Sparkle } from "@phosphor-icons/react";
-import { motion, useReducedMotion } from "motion/react";
-import { MagneticButton } from "@/components/ui/MagneticButton";
+import { useEffect, useRef } from "react";
+import { projects } from "@/data/projects";
 
-const heroImage = "https://sc02.alicdn.com/kf/A1191fa5e7c95471dbd60a44db3cdc6d2y.png";
+const STEP = 360 / projects.length;
+const DRIFT = 3.2; // градусов в секунду
 
 export function Hero() {
-  const reduce = useReducedMotion();
+  const stage = useRef<HTMLDivElement>(null);
+  const ring = useRef<HTMLDivElement>(null);
+  const dragged = useRef(false);
+
+  useEffect(() => {
+    const stageEl = stage.current;
+    const ringEl = ring.current;
+    if (!stageEl || !ringEl) return;
+
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let angle = 0;
+    let velocity = 0;
+    let frame = 0;
+    let last = 0;
+    let visible = false;
+    let pointer: { id: number; x: number; start: number } | null = null;
+
+    const paint = () => { ringEl.style.setProperty("--spin", `${angle}deg`); };
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (!pointer) {
+        velocity *= Math.exp(-2.6 * dt);
+        angle += (velocity + (still.matches ? 0 : DRIFT)) * dt;
+        paint();
+      }
+      frame = visible ? requestAnimationFrame(tick) : 0;
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+    });
+    observer.observe(stageEl);
+
+    let movedAt = 0;
+    const down = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      pointer = { id: e.pointerId, x: e.clientX, start: e.clientX };
+      movedAt = performance.now();
+      dragged.current = false;
+      velocity = 0;
+    };
+    const move = (e: PointerEvent) => {
+      if (!pointer || e.pointerId !== pointer.id) return;
+      const delta = ((e.clientX - pointer.x) / stageEl.clientWidth) * 70;
+      const now = performance.now();
+      if (Math.abs(e.clientX - pointer.start) > 6) dragged.current = true;
+      velocity = Math.max(-140, Math.min(140, delta / Math.max(0.008, (now - movedAt) / 1000)));
+      movedAt = now;
+      pointer.x = e.clientX;
+      angle -= delta;
+      velocity = -velocity;
+      paint();
+    };
+    const up = (e: PointerEvent) => {
+      if (pointer?.id !== e.pointerId) return;
+      if (still.matches || performance.now() - movedAt > 90) velocity = 0;
+      pointer = null;
+    };
+    stageEl.addEventListener("pointerdown", down);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      stageEl.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+    };
+  }, []);
+
   return (
-    <section id="top" className="relative flex min-h-[100dvh] items-center overflow-hidden pt-24">
-      <div className="section-wrap hero-layout grid w-full min-w-0 items-center pb-14">
-        <div className="hero-copy relative z-[1]">
-          <motion.div initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, ease: [0.16, 1, 0.3, 1] }} className="eyebrow mb-7 flex items-center gap-3"><span className="size-1.5 rounded-full bg-[var(--accent)]" />WEB / UI / AI / AUTOMATION</motion.div>
-          <motion.h1 initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .08, ease: [0.16, 1, 0.3, 1] }} className="display max-w-[760px] text-[clamp(3rem,5.4vw,5.75rem)] font-semibold">Создаю цифровые продукты, которые хочется <span className="text-[var(--accent)]">открыть ещё раз.</span></motion.h1>
-          <motion.p initial={reduce ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: .22, ease: [0.16, 1, 0.3, 1] }} className="mt-7 max-w-xl text-base leading-7 text-[var(--muted)] md:text-lg">Сайты, интерфейсы, AI-инструменты и автоматизации от идеи до готового продукта.</motion.p>
-          <motion.div initial={reduce ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: .32, ease: [0.16, 1, 0.3, 1] }} className="mt-9 flex flex-wrap items-center gap-3"><a href="#projects" className="cta-primary group inline-flex min-h-12 items-center gap-3 rounded-full border px-5 py-2.5 text-sm font-semibold transition duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-0.5 hover:bg-white active:scale-[.98]">Смотреть проекты<span className="flex size-7 items-center justify-center rounded-full bg-black/10 transition duration-500 group-hover:translate-x-1"><ArrowUpRight size={16} weight="bold" /></span></a><MagneticButton href="https://t.me/valery_masiuta" variant="ghost">Связаться</MagneticButton></motion.div>
-          <div className="mt-16 flex flex-wrap gap-x-8 gap-y-3 text-xs text-[var(--muted)]"><span className="flex items-center gap-2"><Code size={15} className="text-[var(--accent)]" />Web Development</span><span>UI / UX</span><span>AI</span><span>Automation</span></div>
-        </div>
-        <motion.div initial={reduce ? false : { opacity: 0, scale: .96, x: 20 }} animate={{ opacity: 1, scale: 1, x: 0 }} transition={{ duration: 1.1, delay: .18, ease: [0.16, 1, 0.3, 1] }} className="hero-visual relative min-h-[420px] overflow-hidden rounded-[2rem] border border-white/10 bg-[#151715] shadow-[0_30px_120px_rgba(0,0,0,.35)] lg:min-h-[600px]">
-          <Image src={heroImage} alt="Абстрактная металлическая композиция с lime-панелью" fill priority sizes="(max-width: 1023px) 100vw, 45vw" className="object-cover opacity-90" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0b0c0b]/70 via-transparent to-transparent" />
-          <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/15 bg-black/20 px-3 py-2 text-[10px] text-white/70 backdrop-blur-md"><Sparkle size={13} className="text-[var(--accent)]" /> portfolio / 2026</div>
-          <motion.div animate={reduce ? undefined : { x: [0, 18, 0], y: [0, -10, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-7 right-7 rounded-2xl border border-white/15 bg-black/35 px-4 py-3 backdrop-blur-md"><div className="flex items-center gap-2 text-xs text-white/80"><Cursor size={14} className="text-[var(--accent)]" /> открыт к новым задачам</div></motion.div>
-          <a href="#projects" aria-label="Перейти к проектам" className="absolute bottom-7 left-7 flex size-12 items-center justify-center rounded-full border border-[#d8d7d1] bg-[#f1f0ea] text-[#111311] transition duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:scale-110 hover:bg-white"><ArrowDown size={20} weight="bold" /></a>
-        </motion.div>
+    <section id="top" className="hero">
+      <div className="hero-copy">
+        <h1>Сайты под ключ</h1>
+        <p>А ещё Telegram-боты и AI-сервисы. Каждую работу ниже можно открыть и посмотреть вживую.</p>
       </div>
-      <div className="pointer-events-none absolute bottom-8 right-8 hidden items-center gap-2 text-[10px] text-[var(--muted)] lg:flex"><ArrowUpRight size={14} /> digital products, built with intent</div>
+      {/* Дублирует список работ ниже, поэтому скрыто от скринридера и клавиатуры */}
+      <div ref={stage} className="orbit" aria-hidden="true">
+        <div ref={ring} className="orbit-ring">
+          {projects.map((project, index) => (
+            <a
+              key={project.id}
+              href={`#${project.id}`}
+              tabIndex={-1}
+              draggable={false}
+              onClick={(event) => { if (dragged.current) event.preventDefault(); }}
+              style={{ "--at": `${index * STEP}deg` } as React.CSSProperties}
+            >
+              <Image src={`/work/${project.shot}-cover.webp`} alt="" fill sizes="(max-width: 767px) 80vw, 60vw" draggable={false} priority={index < 2 || index === projects.length - 1} loading={index < 2 || index === projects.length - 1 ? undefined : "eager"} />
+            </a>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

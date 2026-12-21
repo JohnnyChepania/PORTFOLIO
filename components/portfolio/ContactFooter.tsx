@@ -1,7 +1,21 @@
-import { ArrowUpRight, GithubLogo, PaperPlaneTilt } from "@phosphor-icons/react";
-import { MagneticButton } from "@/components/ui/MagneticButton";
-import { Reveal } from "@/components/ui/Reveal";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { TELEGRAM } from "@/components/portfolio/Header";
 
 export function ContactFooter() {
-  return <><section id="contact" aria-labelledby="contact-heading" className="section-space"><div className="section-wrap"><Reveal><div className="relative overflow-hidden rounded-[2rem] border border-[var(--accent)]/30 bg-[#e7e5dc] p-7 text-[#111311] md:p-12 lg:p-16"><div className="relative z-[1] max-w-3xl"><p className="mono text-[10px] uppercase tracking-[.2em] text-black/55">Контакты</p><h2 id="contact-heading" className="display mt-5 text-5xl font-semibold md:text-8xl">Есть задача?</h2><p className="mt-6 max-w-xl text-base leading-7 text-black/65">Расскажите, что нужно сделать. Обсудим формат и сроки.</p><div className="mt-9 flex flex-wrap gap-3"><MagneticButton href="https://t.me/valery_masiuta" variant="primary">Написать в Telegram</MagneticButton></div></div><PaperPlaneTilt size={270} weight="thin" className="contact-decoration absolute -bottom-20 -right-12 rotate-[-12deg] text-black/10 md:-right-4" /></div></Reveal></div></section><footer className="border-t border-white/10 py-10"><div className="section-wrap flex flex-col gap-8 md:flex-row md:items-end md:justify-between"><div><a href="#projects" className="text-sm font-bold tracking-[.1em]">VALERA MASIUTA</a><p className="mono mt-3 text-[10px] tracking-[.15em] text-[var(--muted)]">WEB / UI / AI / AUTOMATION</p></div><div className="flex flex-wrap gap-x-5 gap-y-3 text-xs text-[var(--muted)]"><a href="#projects" className="hover:text-white">Сайты</a><a href="#ai" className="hover:text-white">Боты</a><a href="#ai" className="hover:text-white">AI / Автоматизация</a><a href="#about" className="hover:text-white">Обо мне</a><a href="#contact" className="hover:text-white">Контакты</a><a href="https://t.me/valery_masiuta" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-white">Telegram <ArrowUpRight size={12} /></a><a href="https://github.com/JohnnyChepania" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-white"><GithubLogo size={13} /> GitHub</a></div><p className="mono text-[10px] text-white/35">© 2026 Valera Masiuta</p></div></footer></>;
+  return (
+    <footer id="contact" className="contact">
+      <div className="wrap">
+        <h2>Есть задача?</h2>
+        <div className="contact-row">
+          <p>Расскажите, что нужно сделать. Обсудим формат и сроки.</p>
+          <a href={TELEGRAM} target="_blank" rel="noopener noreferrer" className="contact-cta">Написать в Telegram <ArrowUpRight size={22} weight="bold" aria-hidden="true" /></a>
+        </div>
+        <div className="contact-end">
+          <span>© 2026 Valera Masiuta</span>
+          <a href="https://github.com/JohnnyChepania" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#top">Наверх</a>
+        </div>
+      </div>
+    </footer>
+  );
 }

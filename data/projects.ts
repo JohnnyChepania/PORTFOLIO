@@ -1,153 +1,151 @@
-export type ProjectCategory = "Web" | "SaaS" | "AI" | "UI/UX" | "Bots" | "Automation";
+export type ProjectCategory = "Web" | "SaaS" | "AI" | "Bots";
 
 export type Project = {
   id: string;
   title: string;
-  category: ProjectCategory;
-  subcategory: string;
+  kind: string;
+  categories: ProjectCategory[];
   description: string;
   stack: string[];
   url: string;
-  github?: string;
-  image: string;
-  alt: string;
-  status: "live" | "concept" | "demo";
-  featured?: boolean;
+  /** Имя набора скриншотов в /public/work: <shot>-cover, -page, -phone */
+  shot: string;
+  /** Цвета карточки взяты из палитры самого сайта */
+  bg: string;
+  fg: string;
+  concept?: boolean;
+  secondary?: { label: string; url: string };
+  facts?: { value: string; label: string }[];
+  factsNote?: string;
 };
 
 export const projects: Project[] = [
   {
+    id: "clientradar",
+    title: "ClientRadar",
+    kind: "Сайт и Telegram-бот",
+    categories: ["Bots", "Web"],
+    description: "Парсер читает Telegram-чаты с вакансиями, отбирает заказы по нише и присылает их фрилансеру вместе с контактом заказчика. К боту сделан сайт с каталогом ниш и блогом.",
+    stack: ["Astro", "Telegram", "Парсер"],
+    url: "https://clientradar-jobs.github.io/",
+    secondary: { label: "Открыть бота", url: "https://t.me/clientradar_jobs_bot" },
+    facts: [
+      { value: "8 131", label: "вакансия за 30 дней" },
+      { value: "160+", label: "чатов и каналов" },
+      { value: "87%", label: "с контактом заказчика" },
+    ],
+    factsNote: "Данные парсера на 18 декабря 2026",
+    shot: "radar",
+    bg: "#ffd400",
+    fg: "#15130a",
+  },
+  {
     id: "vanta-athletics",
-    title: "VANTA ATHLETICS",
-    category: "Web",
-    subcategory: "Landing",
-    description: "Премиальный сайт фитнес-клуба, разработанный на Next.js.",
+    title: "Vanta Athletics",
+    kind: "Сайт фитнес-клуба",
+    categories: ["Web"],
+    description: "Премиальный сайт фитнес-клуба: программы, тренеры, членство и запись.",
     stack: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
     url: "https://vanta-athletics-six.vercel.app",
-    image: "/media/vanta-preview.png?v=61f8ea1",
-    alt: "Превью сайта VANTA ATHLETICS",
-    status: "live",
-    featured: true,
+    shot: "vanta",
+    bg: "#21352a",
+    fg: "#e8efe6",
   },
   {
     id: "aurelia-residences",
-    title: "AURELIA RESIDENCES",
-    category: "Web",
-    subcategory: "Real Estate / Landing",
-    description: "Сайт жилого проекта с акцентом на презентацию недвижимости.",
+    title: "Aurelia Residences",
+    kind: "Сайт жилого комплекса",
+    categories: ["Web"],
+    description: "Презентация жилого проекта с подбором квартир и заявкой на показ.",
     stack: ["Tilda"],
     url: "https://aurelia-residences-iota.vercel.app/",
-    image: "/media/aurelia-preview.png?v=61f8ea1",
-    alt: "Превью сайта AURELIA RESIDENCES",
-    status: "live",
-    featured: true,
-  },
-  {
-    id: "nexa-ai",
-    title: "NEXA AI",
-    category: "AI",
-    subcategory: "Landing",
-    description: "Концептуальный сайт AI-продукта, созданный во Framer.",
-    stack: ["Framer"],
-    url: "https://heavenly-project-184875.framer.app/",
-    image: "/media/nexa-preview.png?v=61f8ea1",
-    alt: "Превью сайта NEXA AI",
-    status: "concept",
-    featured: true,
+    shot: "aurelia",
+    bg: "#bba78f",
+    fg: "#1d1812",
   },
   {
     id: "nexora",
-    title: "NEXORA",
-    category: "SaaS",
-    subcategory: "Web App",
-    description: "SaaS-платформа для задач, командной работы, AI и автоматизации.",
+    title: "Nexora",
+    kind: "SaaS-платформа",
+    categories: ["SaaS", "AI"],
+    description: "Рабочее пространство для команд: задачи, проекты, аналитика, AI-помощник и автоматизация.",
     stack: ["Next.js", "TypeScript", "Tailwind", "Motion"],
     url: "https://nexora-lilac-iota.vercel.app/",
-    image: "/media/nexora-preview.png?v=61f8ea1",
-    alt: "Превью SaaS-интерфейса NEXORA",
-    status: "live",
-    featured: true,
-  },
-  {
-    id: "clientradar",
-    title: "CLIENTRADAR",
-    category: "Bots",
-    subcategory: "Telegram / Automation",
-    description: "Telegram-бот для работы с вакансиями и автоматизации клиентского потока.",
-    stack: ["Telegram", "Automation"],
-    url: "https://t.me/clientradar_jobs_bot",
-    image: "/media/clientradar-preview.png?v=61f8ea1",
-    alt: "Telegram-бот ClientRadar",
-    status: "demo",
+    shot: "nexora",
+    bg: "#4338e0",
+    fg: "#ffffff",
   },
   {
     id: "veritas-law",
-    title: "VERITAS LAW",
-    category: "Web",
-    subcategory: "Legal Company",
-    description: "Сайт юридической компании с деловой структурой и презентацией услуг.",
+    title: "Veritas Law",
+    kind: "Сайт юридической компании",
+    categories: ["Web"],
+    description: "Практики, команда, подход и кейсы в спокойной деловой подаче.",
     stack: ["Next.js", "TypeScript", "Tailwind"],
     url: "https://veritas-law-kappa.vercel.app/",
-    image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1400&q=80",
-    alt: "Тематическое превью юридической компании Veritas Law",
-    status: "live",
+    shot: "veritas",
+    bg: "#5a3f2b",
+    fg: "#f7ebde",
   },
   {
     id: "ardea-objects",
-    title: "ARDEA OBJECTS",
-    category: "Web",
-    subcategory: "E-commerce",
-    description: "Интернет-магазин предметов интерьера с каталогом и витриной товаров.",
+    title: "Ardea Objects",
+    kind: "Интернет-магазин",
+    categories: ["Web"],
+    description: "Магазин предметов интерьера с каталогом, избранным и корзиной.",
     stack: ["Next.js", "TypeScript", "Tailwind"],
     url: "https://ardea-objects.vercel.app/",
-    image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1400&q=80",
-    alt: "Тематическое превью магазина предметов интерьера Ardea Objects",
-    status: "live",
+    shot: "ardea",
+    bg: "#86aaad",
+    fg: "#0e1a1b",
   },
   {
     id: "atelier-nord",
-    title: "ATELIER NORD",
-    category: "Web",
-    subcategory: "WordPress",
-    description: "Сайт архитектурно-интерьерной тематики, собранный на WordPress.",
+    title: "Atelier Nord",
+    kind: "Сайт архитектурного бюро",
+    categories: ["Web"],
+    description: "Проекты, услуги и журнал бюро. Собран на WordPress, поэтому тексты и работы можно менять самостоятельно.",
     stack: ["WordPress"],
     url: "https://ateliernord.byethost15.com/",
-    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=80",
-    alt: "Тематическое превью архитектурно-интерьерного сайта Atelier Nord",
-    status: "live",
+    shot: "atelier",
+    bg: "#1f4257",
+    fg: "#e6f0f5",
   },
   {
     id: "nexa-flow",
-    title: "NEXA FLOW",
-    category: "AI",
-    subcategory: "AI Service",
-    description: "AI-сервис для работы с контентом и смежными рабочими задачами.",
+    title: "Nexa Flow",
+    kind: "AI-сервис",
+    categories: ["AI", "SaaS"],
+    description: "Сервис для работы с AI-контентом, файлами и автоматизацией задач.",
     stack: ["Next.js", "TypeScript", "Tailwind"],
     url: "https://nexa-flow-amber.vercel.app/",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=80",
-    alt: "Тематическое превью AI-сервиса Nexa Flow",
-    status: "live",
+    shot: "flow",
+    bg: "#10204a",
+    fg: "#dfe9ff",
+  },
+  {
+    id: "nexa-ai",
+    title: "Nexa AI",
+    kind: "Лендинг AI-продукта",
+    categories: ["AI", "Web"],
+    description: "Концепт сайта для AI-продукта, собранный во Framer.",
+    stack: ["Framer"],
+    url: "https://heavenly-project-184875.framer.app/",
+    shot: "nexa",
+    bg: "#a9c6ff",
+    fg: "#0c1534",
+    concept: true,
   },
   {
     id: "wedding-invitation",
-    title: "WEDDING INVITATION",
-    category: "Web",
-    subcategory: "Invitation",
-    description: "Свадебное приглашение с программой дня и информацией для гостей.",
+    title: "Свадебное приглашение",
+    kind: "Сайт-приглашение",
+    categories: ["Web"],
+    description: "Одна ссылка вместо открытки: программа дня и вся информация для гостей.",
     stack: ["Next.js", "TypeScript", "Tailwind"],
     url: "https://wedding-invitation-demo-three.vercel.app/",
-    image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80",
-    alt: "Тематическое превью свадебного приглашения Wedding Invitation",
-    status: "live",
+    shot: "wedding",
+    bg: "#e3cfa6",
+    fg: "#33280f",
   },
 ];
-
-export const futureProjects: Project[] = [
-  { id: "goal-planner", title: "GOAL PLANNER BOT", category: "Bots", subcategory: "Telegram", description: "Будущий бот для планирования целей и регулярных действий.", stack: ["Telegram", "AI"], url: "#", image: "https://picsum.photos/seed/goal-planner/800/600", alt: "Концепт Telegram-бота Goal Planner", status: "concept" },
-  { id: "ai-bot", title: "AI BOT", category: "AI", subcategory: "Assistant", description: "Будущий интерфейс для локального AI-помощника.", stack: ["AI", "Web App"], url: "#", image: "https://picsum.photos/seed/ai-bot/800/600", alt: "Концепт AI-инструмента", status: "concept" },
-  { id: "parser-bot", title: "PARSER BOT", category: "Automation", subcategory: "Telegram", description: "Будущий бот для сбора и структурирования данных.", stack: ["Telegram", "Parser"], url: "#", image: "https://picsum.photos/seed/parser-bot/800/600", alt: "Концепт Telegram Parser Bot", status: "concept" },
-  { id: "content-automation", title: "CONTENT AUTOMATION", category: "Automation", subcategory: "Workflow", description: "Будущая система для ускорения контентных процессов.", stack: ["AI", "Automation"], url: "#", image: "https://picsum.photos/seed/content-automation/800/600", alt: "Концепт системы автоматизации контента", status: "concept" },
-  { id: "lead-bot", title: "LEAD BOT", category: "Bots", subcategory: "Telegram", description: "Будущий бот для первичной квалификации обращений.", stack: ["Telegram", "CRM"], url: "#", image: "https://picsum.photos/seed/lead-bot/800/600", alt: "Концепт Telegram Lead Bot", status: "concept" },
-];
-
-export const allProjects = [...projects, ...futureProjects];

@@ -1,4 +1,4 @@
-const siteUrl = "https://portfolio-dun-theta-9bkg4wabky.vercel.app";
+import { projects } from "@/data/projects";
 
 const body = `# Valera Masiuta
 
@@ -8,16 +8,7 @@ Valera Masiuta creates websites and digital products focused on Web Development,
 
 This site is a portfolio of real projects. Published projects:
 
-- VANTA ATHLETICS: premium fitness club website built with Next.js. ${siteUrl}/#projects
-  Project: https://vanta-athletics-johnny-chepania.vercel.app/
-- AURELIA RESIDENCES: residential real estate presentation website. ${siteUrl}/#projects
-  Project: https://aurelia-residences-iota.vercel.app/
-- NEXA AI: conceptual AI product website created in Framer. ${siteUrl}/#projects
-  Project: https://heavenly-project-184875.framer.app/
-- NEXORA: SaaS platform for tasks, team collaboration, AI, and automation. ${siteUrl}/#projects
-  Project: https://nexora-lilac-iota.vercel.app/
-- CLIENTRADAR: Telegram bot for vacancy workflows and client-flow automation. ${siteUrl}/#ai
-  Project: https://t.me/clientradar_jobs_bot
+${projects.map((project) => `- ${project.title}: ${project.description} ${project.url}${project.secondary ? ` (${project.secondary.url})` : ""}`).join("\n")}
 
 ## Contact
 
