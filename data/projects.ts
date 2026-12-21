@@ -92,7 +92,7 @@ export const projects: Project[] = [
     title: "Ardea Objects",
     kind: "Интернет-магазин",
     categories: ["Web"],
-    description: "Магазин предметов интерьера с каталогом, избранным и корзиной.",
+    description: "Магазин предметов интерьера с каталогом, поиском и корзиной.",
     stack: ["Next.js", "TypeScript", "Tailwind"],
     url: "https://ardea-objects.vercel.app/",
     shot: "ardea",
