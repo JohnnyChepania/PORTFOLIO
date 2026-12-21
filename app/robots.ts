@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = "https://portfolio-dun-theta-9bkg4wabky.vercel.app";
+import { SITE } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: "*", allow: "/" },
+      { userAgent: "Yandex", allow: "/" },
+      { userAgent: "Googlebot", allow: "/" },
+      { userAgent: "OAI-SearchBot", allow: "/" },
       { userAgent: "GPTBot", allow: "/" },
       { userAgent: "ChatGPT-User", allow: "/" },
       { userAgent: "ClaudeBot", allow: "/" },
@@ -14,7 +17,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "Google-Extended", allow: "/" },
       { userAgent: "Bingbot", allow: "/" },
     ],
-    sitemap: `${siteUrl}/sitemap.xml`,
-    host: siteUrl,
+    sitemap: `${SITE}/sitemap.xml`,
+    host: SITE,
   };
 }

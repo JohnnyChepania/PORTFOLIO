@@ -1,22 +1,27 @@
+import { cases } from "@/data/cases";
 import { projects } from "@/data/projects";
+import { homeFaq, services } from "@/data/services";
+import { SITE, TELEGRAM } from "@/lib/site";
 
-const body = `# Valera Masiuta
+export const dynamic = "force-static";
 
-Valera Masiuta creates websites and digital products focused on Web Development, UI/UX, AI, Telegram Bots, and Automation.
+const body = `# Валера Масюта (Valera Masiuta)
 
-## Portfolio
+> Веб-разработчик и дизайнер. Делает сайты под ключ, интернет-магазины, веб-сервисы, Telegram-ботов и AI-автоматизацию. Связь: ${TELEGRAM}
 
-This site is a portfolio of real projects. Published projects:
+## Услуги
 
-${projects.map((project) => `- ${project.title}: ${project.description} ${project.url}${project.secondary ? ` (${project.secondary.url})` : ""}`).join("\n")}
+${services.map((item) => `- [${item.h1}](${SITE}/uslugi/${item.slug}): ${item.description}`).join("\n")}
 
-## Contact
+## Работы
 
-Contact Valera Masiuta on Telegram: https://t.me/valery_masiuta
+${projects.map((project) => `- [${cases[project.id].title}](${SITE}/raboty/${project.id}): ${cases[project.id].lead} Сайт: ${project.url}`).join("\n")}
+
+## Вопросы и ответы
+
+${homeFaq.map(([question, answer]) => `### ${question}\n${answer}`).join("\n\n")}
 `;
 
 export function GET() {
-  return new Response(body, {
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
-  });
+  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

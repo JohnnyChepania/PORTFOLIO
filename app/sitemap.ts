@@ -1,14 +1,12 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = "https://portfolio-dun-theta-9bkg4wabky.vercel.app";
+import { projects } from "@/data/projects";
+import { services } from "@/data/services";
+import { SITE, UPDATED } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: siteUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
+    { url: SITE, lastModified: UPDATED, images: projects.map((project) => `${SITE}/work/${project.shot}-cover.webp`) },
+    ...services.map((item) => ({ url: `${SITE}/uslugi/${item.slug}`, lastModified: UPDATED })),
+    ...projects.map((project) => ({ url: `${SITE}/raboty/${project.id}`, lastModified: UPDATED, images: [`${SITE}/work/${project.shot}-cover.webp`, `${SITE}/work/${project.shot}-phone.webp`] })),
   ];
 }

@@ -1,26 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { projects } from "@/data/projects";
+import { JsonLd } from "@/components/portfolio/JsonLd";
+import { services } from "@/data/services";
+import { SITE, TELEGRAM, personId } from "@/lib/site";
 import "./globals.css";
 
-const siteUrl = "https://portfolio-dun-theta-9bkg4wabky.vercel.app";
-const siteTitle = "Valera Masiuta — сайты, UI/UX, AI и автоматизация";
-const siteDescription = "Портфолио Valera Masiuta: сайты, UI/UX, SaaS, AI-инструменты, Telegram-боты и автоматизация.";
+const siteTitle = "Создание сайтов под ключ, Telegram-ботов и AI-сервисов | Валера Масюта";
+const siteDescription = "Делаю сайты под ключ: лендинги, сайты компаний, интернет-магазины, а также Telegram-ботов и AI-автоматизацию. 10 работ, которые можно открыть.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE),
   title: siteTitle,
   description: siteDescription,
-  alternates: { canonical: siteUrl },
-  robots: { index: true, follow: true },
+  alternates: { canonical: SITE },
+  authors: [{ name: "Валера Масюта", url: SITE }],
+  creator: "Валера Масюта",
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION, yandex: process.env.YANDEX_VERIFICATION },
   icons: { icon: "/icon.svg" },
   openGraph: {
     title: siteTitle,
     description: siteDescription,
     type: "website",
-    url: siteUrl,
+    url: SITE,
     locale: "ru_RU",
-    siteName: "Valera Masiuta",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Valera Masiuta: сайты, Telegram-боты и AI-сервисы" }],
+    siteName: "Валера Масюта",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Валера Масюта: сайты под ключ, Telegram-боты и AI-сервисы" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -35,58 +39,28 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${siteUrl}/#person`,
-      name: "Valera Masiuta",
-      url: siteUrl,
-      jobTitle: "Web developer and digital product creator",
-      knowsAbout: ["Web Development", "UI/UX", "AI", "Telegram Bots", "Automation"],
-      sameAs: ["https://github.com/JohnnyChepania"],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
-      name: "Valera Masiuta portfolio",
-      url: siteUrl,
-      inLanguage: "ru",
-      description: siteDescription,
-      publisher: { "@id": `${siteUrl}/#person` },
-    },
-    {
-      "@type": "WebPage",
-      "@id": `${siteUrl}/#webpage`,
-      name: siteTitle,
-      url: siteUrl,
-      inLanguage: "ru",
-      isPartOf: { "@id": `${siteUrl}/#website` },
-      about: { "@id": `${siteUrl}/#person` },
-      description: siteDescription,
-    },
-    {
-      "@type": "ItemList",
-      "@id": `${siteUrl}/#projects`,
-      name: "Реальные проекты Valera Masiuta",
-      itemListElement: projects.map((project, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: project.title,
-        description: project.description,
-        url: project.url,
-      })),
-    },
-  ],
-};
+const graph = [
+  {
+    "@type": "Person",
+    "@id": personId,
+    name: "Валера Масюта",
+    alternateName: ["Valera Masiuta", "Валерий Масюта", "Valery Masiuta"],
+    url: SITE,
+    jobTitle: "Веб-разработчик и дизайнер",
+    description: siteDescription,
+    knowsAbout: [...services.map((item) => item.h1), "Next.js", "WordPress", "Framer", "UI/UX-дизайн"],
+    knowsLanguage: "ru",
+    sameAs: ["https://github.com/JohnnyChepania", TELEGRAM, "https://clientradar-jobs.github.io/"],
+  },
+  { "@type": "WebSite", "@id": `${SITE}/#website`, name: "Валера Масюта", alternateName: "Valera Masiuta", url: SITE, inLanguage: "ru", description: siteDescription, publisher: { "@id": personId } },
+];
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ru">
       <body>
         {children}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+        <JsonLd graph={graph} />
       </body>
     </html>
   );
