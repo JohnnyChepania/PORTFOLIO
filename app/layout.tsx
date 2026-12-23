@@ -5,7 +5,7 @@ import { SITE, TELEGRAM, personId } from "@/lib/site";
 import "./globals.css";
 
 const siteTitle = "Создание сайтов под ключ, Telegram-ботов и AI-сервисов | Валера Масюта";
-const siteDescription = "Делаю сайты под ключ: лендинги, сайты компаний, интернет-магазины, а также Telegram-ботов и AI-автоматизацию. 15 работ, которые можно открыть.";
+const siteDescription = "Делаю сайты под ключ: лендинги, сайты компаний, интернет-магазины, а также Telegram-ботов и AI-автоматизацию. 16 работ, которые можно открыть.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
