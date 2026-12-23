@@ -83,10 +83,10 @@ export const projects: Project[] = [
   {
     id: "domovoy",
     title: "Домовой",
-    kind: "AI-консультант по документам",
-    categories: ["AI"],
+    kind: "Консультант по документам",
+    categories: ["Automation"],
     description: "Жилец спрашивает про воду, лифт или парковку, и домовой с фонарём бежит в комнату, где лежит нужный документ. Ответ всегда с источником, а чего в документах нет, он не придумывает.",
-    stack: ["TypeScript", "Preact", "Next.js", "Claude API"],
+    stack: ["TypeScript", "Preact"],
     url: `${SITE}/domovoy`,
     shot: "domovoy",
     bg: "#8fa3ff",
