@@ -1,7 +1,7 @@
 export const SITE = "https://portfolio-dun-theta-9bkg4wabky.vercel.app";
 export const TELEGRAM = "https://t.me/valery_masiuta";
 /** Дата последней правки текстов: уходит в sitemap и разметку */
-export const UPDATED = "2026-12-22";
+export const UPDATED = "2026-12-23";
 
 type Crumb = { name: string; path: string };
 

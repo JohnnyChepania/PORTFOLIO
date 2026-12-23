@@ -12,6 +12,7 @@ const filters: { value: Filter; label: string }[] = [
   { value: "SaaS", label: "SaaS" },
   { value: "AI", label: "AI" },
   { value: "Bots", label: "Боты" },
+  { value: "Automation", label: "Автоматизация" },
 ];
 
 const pick = (filter: Filter) => filter === "all" ? projects : projects.filter((project) => project.categories.includes(filter));

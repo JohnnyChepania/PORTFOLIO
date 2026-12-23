@@ -1,4 +1,6 @@
-export type ProjectCategory = "Web" | "SaaS" | "AI" | "Bots";
+import { SITE } from "@/lib/site";
+
+export type ProjectCategory = "Web" | "SaaS" | "AI" | "Bots" | "Automation";
 
 export type Project = {
   id: string;
@@ -24,7 +26,7 @@ export const projects: Project[] = [
     id: "clientradar",
     title: "ClientRadar",
     kind: "Сайт и Telegram-бот",
-    categories: ["Bots", "Web"],
+    categories: ["Bots", "Automation", "Web"],
     description: "Парсер читает Telegram-чаты с вакансиями, отбирает заказы по нише и присылает их фрилансеру вместе с контактом заказчика. К боту сделан сайт с каталогом ниш и блогом.",
     stack: ["Astro", "Telegram", "Парсер"],
     url: "https://clientradar-jobs.github.io/",
@@ -38,6 +40,19 @@ export const projects: Project[] = [
     shot: "radar",
     bg: "#ffd400",
     fg: "#15130a",
+  },
+  {
+    id: "pnevmopochta",
+    title: "Пневмопочта",
+    kind: "Автоматизация заявок",
+    categories: ["Automation", "AI"],
+    description: "Напишите заявку обычным текстом, и она уедет по трубам к нужному сотруднику. По дороге получит тему, срочность, контакты и черновик ответа.",
+    stack: ["TypeScript", "Vite", "Машинное обучение"],
+    url: `${SITE}/zayavki`,
+    shot: "post",
+    bg: "#a9efc9",
+    fg: "#2b0a06",
+    concept: true,
   },
   {
     id: "vanta-athletics",

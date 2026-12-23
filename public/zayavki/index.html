@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Пневмопочта: автоматизация заявок, живой пример</title>
+    <meta name="description" content="Напишите заявку обычным текстом и посмотрите, как она сама получает тему, срочность и черновик ответа и попадает нужному сотруднику." />
+    <meta name="theme-color" content="#f04e2e" />
+    <link rel="canonical" href="https://portfolio-dun-theta-9bkg4wabky.vercel.app/zayavki" />
+    <link rel="icon" href="/zayavki/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Пневмопочта: автоматизация заявок" />
+    <meta property="og:description" content="Напишите заявку, и она сама уедет по трубам к нужному сотруднику." />
+    <meta property="og:url" content="https://portfolio-dun-theta-9bkg4wabky.vercel.app/zayavki" />
+    <meta property="og:image" content="https://portfolio-dun-theta-9bkg4wabky.vercel.app/work/post-og.jpg" />
+    <script type="module" crossorigin src="/zayavki/assets/index-Ae8oGI8k.js"></script>
+    <link rel="stylesheet" crossorigin href="/zayavki/assets/index-DzKZXVrb.css">
+  </head>
+  <body>
+    <main>
+      <section class="machine" id="machine" aria-labelledby="title">
+        <svg class="tubes" id="tubes" aria-hidden="true"></svg>
+        <header class="top">
+          <span class="brand"><img src="/zayavki/icon.svg" alt="" width="30" height="30" />Пневмопочта</span>
+          <a href="https://t.me/valery_masiuta" target="_blank" rel="noopener">Сделать мне такую</a>
+        </header>
+        <div class="intro">
+          <h1 id="title">Напишите заявку. Дальше она едет&nbsp;сама</h1>
+          <p>Представьте сервис по ремонту бытовой техники. Клиенты пишут как придётся, а программа сама понимает, о чём письмо, готовит ответ и отдаёт его нужному сотруднику.</p>
+        </div>
+        <form class="ticket" id="form">
+          <label for="message">Сообщение клиента</label>
+          <textarea id="message" rows="4" maxlength="600" required></textarea>
+          <p class="hint" id="hint" role="status"></p>
+          <div class="chips" id="chips" role="group" aria-label="Готовые примеры"></div>
+          <div class="go">
+            <button type="submit" class="send" id="send">Отправить</button>
+            <button type="button" class="morning" id="morning">Пустить сразу 12</button>
+          </div>
+        </form>
+        <ol class="stations" id="stations"></ol>
+        <ul class="boxes" id="boxes" aria-label="Ящики сотрудников"></ul>
+      </section>
+
+      <section class="card" id="card" aria-labelledby="card-title" hidden>
+        <div class="card-head">
+          <h2 id="card-title">Карточка заявки</h2>
+          <p id="card-where"></p>
+        </div>
+        <div class="card-grid">
+          <div class="letter">
+            <h3>Что написал клиент</h3>
+            <p class="letter-text" id="letter"></p>
+            <p class="note" id="letter-note"></p>
+            <label class="fix">Тема выбрана неверно? Поменяйте, и заявка переедет
+              <select id="fix"></select>
+            </label>
+          </div>
+          <dl class="fields" id="fields"></dl>
+          <div class="answer" id="answer">
+            <h3><label for="reply">Черновик ответа</label></h3>
+            <textarea id="reply" rows="8"></textarea>
+            <div class="answer-actions">
+              <button type="button" id="approve">Одобрить ответ</button>
+              <button type="button" class="quiet" id="copy">Скопировать</button>
+              <a class="quiet" id="share" target="_blank" rel="noopener">Переслать в Telegram</a>
+            </div>
+            <p class="note" id="answer-note" role="status"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="journal" aria-labelledby="journal-title">
+        <div class="journal-head">
+          <h2 id="journal-title">Журнал</h2>
+          <div class="journal-actions">
+            <button type="button" id="csv">Скачать таблицу</button>
+            <button type="button" class="quiet" id="clear">Очистить</button>
+          </div>
+        </div>
+        <div class="table-wrap" id="table-wrap" tabindex="0" role="region" aria-label="Журнал заявок">
+          <table>
+            <thead><tr><th>Время</th><th>Сообщение</th><th>Тема</th><th>Срочность</th><th>Кому</th><th>Телефон</th><th>Ответ</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="empty">Здесь появится каждая заявка. Отправьте свою или пустите сразу двенадцать.</p>
+      </section>
+
+      <section class="setup" aria-labelledby="setup-title">
+        <h2 id="setup-title">Как это работает в настоящей компании</h2>
+        <div class="setup-grid">
+          <div><h3>Откуда приходят заявки</h3><p>Форма на сайте, почта, Telegram-бот, сообщения в соцсетях. Клиенты пишут туда же, куда и раньше.</p></div>
+          <div><h3>Куда попадают</h3><p>В CRM или Google Таблицу. Сотрудник сразу получает карточку в Telegram, а срочные приходят первыми.</p></div>
+          <div><h3>Что остаётся человеку</h3><p>Прочитать черновик и нажать «Одобрить». Без этого клиенту ничего не уходит.</p></div>
+        </div>
+        <p class="honest" id="honest"></p>
+      </section>
+    </main>
+    <footer>
+      <p class="call">Сколько заявок вы сортируете руками?</p>
+      <a class="call-link" href="https://t.me/valery_masiuta" target="_blank" rel="noopener">Написать в Telegram</a>
+      <p class="small">Пример из <a href="https://portfolio-dun-theta-9bkg4wabky.vercel.app/">портфолио Валеры Масюты</a>. Сервис по ремонту вымышленный, ответы никому не отправляются. Сообщения разбираются в вашем браузере и остаются на вашем устройстве.</p>
+    </footer>
+  </body>
+</html>
