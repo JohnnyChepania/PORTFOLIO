@@ -62,6 +62,7 @@ export const projects: Project[] = [
     description: "Запись в барбершоп: клиент выбирает стрижку, и волосы у героя срезаются на глазах. Запись сразу прилетает в расписание, где её можно перетащить.",
     stack: ["TypeScript", "Preact", "Telegram Mini Apps"],
     url: `${SITE}/zapis`,
+    secondary: { label: "Открыть в Telegram", url: "https://t.me/vihor_zapis_bot?startapp" },
     shot: "vihor",
     bg: "#ff8dbb",
     fg: "#131c84",
