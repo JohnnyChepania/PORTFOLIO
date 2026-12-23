@@ -6,7 +6,7 @@ export type AssistantReply = { text: string; projects: Project[] };
 const categoryKeywords: [ProjectCategory, RegExp][] = [
   ["Bots", /бот|telegram|телеграм|парсер|mini ?app|мини-?(апп|прилож)|запис/],
   ["Automation", /автоматиз|интеграц|заявк|рутин/],
-  ["SaaS", /saas|саас|сервис|дашборд|dashboard|платформ/],
+  ["SaaS", /saas|саас|сервис|дашборд|dashboard|платформ|crm|црм|учет|учёт/],
   ["AI", /(^|[^a-z])ai([^a-z]|$)|(^|[^а-яё])ии([^а-яё]|$)|нейросет|искусственн/],
   ["Web", /сайт|лендинг|веб|web|магазин|страниц|приглашен/],
 ];
