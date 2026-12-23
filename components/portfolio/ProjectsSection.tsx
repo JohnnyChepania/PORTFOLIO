@@ -11,7 +11,7 @@ const filters: { value: Filter; label: string }[] = [
   { value: "Web", label: "Сайты" },
   { value: "SaaS", label: "SaaS" },
   { value: "AI", label: "AI" },
-  { value: "Bots", label: "Боты" },
+  { value: "Bots", label: "Telegram" },
   { value: "Automation", label: "Автоматизация" },
 ];
 

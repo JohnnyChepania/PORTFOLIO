@@ -4,7 +4,7 @@ export type AssistantReply = { text: string; projects: Project[] };
 
 // Порядок важен: «сайт для SaaS» должен находить SaaS, а не просто сайты.
 const categoryKeywords: [ProjectCategory, RegExp][] = [
-  ["Bots", /бот|telegram|телеграм|парсер/],
+  ["Bots", /бот|telegram|телеграм|парсер|mini ?app|мини-?(апп|прилож)|запис/],
   ["Automation", /автоматиз|интеграц|заявк|рутин/],
   ["SaaS", /saas|саас|сервис|дашборд|dashboard|платформ/],
   ["AI", /(^|[^a-z])ai([^a-z]|$)|(^|[^а-яё])ии([^а-яё]|$)|нейросет|искусственн/],
