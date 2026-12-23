@@ -69,6 +69,18 @@ export const projects: Project[] = [
     concept: true,
   },
   {
+    id: "pochem",
+    title: "Почём",
+    kind: "Дашборд цен на фрилансе",
+    categories: ["SaaS", "Automation"],
+    description: "Ставите свою цену и видите, сколько настоящих заказов её потянут. Внутри 11 420 заказов, которые за 45 дней собрал ClientRadar: оплата, часы и навыки по 22 нишам.",
+    stack: ["TypeScript", "Preact", "Canvas", "Python"],
+    url: `${SITE}/pochem`,
+    shot: "pochem",
+    bg: "#ffe01a",
+    fg: "#08282b",
+  },
+  {
     id: "kompot",
     title: "Компот",
     kind: "CRM для фрилансера",
