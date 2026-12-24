@@ -4,7 +4,11 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { projects } from "@/data/projects";
 
-const STEP = 360 / projects.length;
+// На круге ровно 10 мест (радиус в .orbit): если работ больше, они закрывают друг друга.
+// Поэтому в ленте избранные, светлые и тёмные через одну, а все работы стоят в списке ниже.
+const FEATURED = ["clientradar", "ardea-objects", "polkan", "veritas-law", "gus", "aurelia-residences", "periskop", "vanta-athletics", "kompot", "wedding-invitation"];
+const featured = FEATURED.flatMap((id) => projects.find((project) => project.id === id) ?? []);
+const STEP = 360 / featured.length;
 const DRIFT = 3.2; // градусов в секунду
 
 export function Hero() {
@@ -90,7 +94,7 @@ export function Hero() {
       {/* Дублирует список работ ниже, поэтому скрыто от скринридера и клавиатуры */}
       <div ref={stage} className="orbit" aria-hidden="true">
         <div ref={ring} className="orbit-ring">
-          {projects.map((project, index) => (
+          {featured.map((project, index) => (
             <a
               key={project.id}
               href={`#${project.id}`}
@@ -99,7 +103,7 @@ export function Hero() {
               onClick={(event) => { if (dragged.current) event.preventDefault(); }}
               style={{ "--at": `${index * STEP}deg` } as React.CSSProperties}
             >
-              <Image src={`/work/${project.shot}-cover.webp`} alt="" fill sizes="(max-width: 767px) 80vw, 60vw" draggable={false} priority={index < 2 || index === projects.length - 1} loading={index < 2 || index === projects.length - 1 ? undefined : "eager"} />
+              <Image src={`/work/${project.shot}-cover.webp`} alt="" fill sizes="(max-width: 767px) 80vw, 60vw" draggable={false} priority={index < 2 || index === featured.length - 1} loading={index < 2 || index === featured.length - 1 ? undefined : "eager"} />
             </a>
           ))}
         </div>

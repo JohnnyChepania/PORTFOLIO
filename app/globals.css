@@ -159,7 +159,7 @@ section[id], article[id] { scroll-margin-top: 84px; }
 .contact-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; margin-top: clamp(28px, 4vw, 64px); }
 .contact-row p { font-size: clamp(18px, 1.6vw, 26px); max-width: 32ch; line-height: 1.4; }
 .contact-cta { display: inline-flex; align-items: center; gap: 14px; background: #f3f4f5; color: var(--ink); border-radius: 16px; padding: 20px 28px; font-size: clamp(18px, 1.5vw, 24px); font-weight: 600; transition: background .2s; }
-.contact-cta:hover { background: #ffd400; }
+.contact-cta:hover { background: #dfba5e; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: clamp(56px, 7vw, 110px); font-size: 17px; }
 .contact-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .contact-end { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 28px; padding-right: 190px; font-size: 15px; color: #b9bec4; }
